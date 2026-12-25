@@ -60,7 +60,10 @@ const verifyGST = async (req, res) => {
 
       }catch(error){
         console.error("Error verifying GSTIN:", error.response?.data || error.message);
-        return res.status(500).json({success:false, message: "Unable to verify GSTIN. Please try again."});
+        return res.status(error.status || 500).json({
+            success: false,
+            message: error.status ? error.message : "Unable to verify GSTIN. Please try again.",
+        });
 }
 };
 
