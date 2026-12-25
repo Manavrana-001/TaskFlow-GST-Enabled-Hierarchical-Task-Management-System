@@ -39,7 +39,10 @@ const verifyGST = async (req, res) => {
         }
 
         if (status?.toLowerCase() !== "active") {
-            return res.status(400).json({message: "GSTIN is not active", gstStatus: status});
+            return res.status(400).json({
+                message: `GSTIN was found, but its status is ${status || "unknown"}. Only active GST registrations can register a company.`,
+                gstStatus: status,
+            });
         }
 
         if (blockStatus?.toLowerCase() === "blocked") {

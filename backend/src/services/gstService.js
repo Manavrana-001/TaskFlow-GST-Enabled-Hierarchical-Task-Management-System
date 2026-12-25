@@ -38,6 +38,16 @@ export async function fetchGSTDetails(gstin) {
       limitError.status = 503;
       throw limitError;
     }
+    if (providerStatus === 404) {
+      const notFoundError = new Error("This GSTIN was not found in the GST database. Check the number and try again.");
+      notFoundError.status = 400;
+      throw notFoundError;
+    }
+    if (providerStatus === 400) {
+      const invalidGstinError = new Error(providerMessage || "The GST provider rejected this GSTIN. Check the number and try again.");
+      invalidGstinError.status = 400;
+      throw invalidGstinError;
+    }
     const upstreamError = new Error("GST verification provider is temporarily unavailable. Please try again shortly.");
     upstreamError.status = 502;
     throw upstreamError;
